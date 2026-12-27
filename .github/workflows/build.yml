@@ -11,7 +11,9 @@ jobs:
       - uses: actions/checkout@v7
       - name: Unzip project
         run: |
-          if [ -f MyCam4K.zip ]; then unzip -oq MyCam4K.zip && cp -a Cam4K/. . && rm -rf Cam4K; fi
+          ls -l
+          unzip -oq "$(ls -t *.zip | head -n 1)"
+          cp -a Cam4K/. . && rm -rf Cam4K
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
